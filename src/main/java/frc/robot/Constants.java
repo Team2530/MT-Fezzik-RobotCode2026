@@ -26,10 +26,10 @@ public final class Constants {
   public static final class Drive {
 
     public static final class CAN_IDs {
-      public static final int FRONT_RIGHT = 2;
-      public static final int REAR_RIGHT = 3;
-      public static final int REAR_LEFT = 0;
-      public static final int FRONT_LEFT = 1;
+      public static final int FRONT_RIGHT = 1; //correct 
+      public static final int REAR_RIGHT = 3; //correct
+      public static final int REAR_LEFT = 4; //set correctly :3
+      public static final int FRONT_LEFT = 0; //set correctly hehirtwuih
     }
 
     public static final double MAX_SPEED = 0.65;
