@@ -24,21 +24,23 @@ public class DriveTrain extends SubsystemBase {
   public final WPI_VictorSPX rearLeftMotor = new WPI_VictorSPX(Drive.CAN_IDs.REAR_LEFT);
 
   // Create Motor Controllers
-  public final MotorController rightMotors = frontRightMotor;
+  public final MotorController rightMotors = rearRightMotor;
   public final MotorController leftMotors = frontLeftMotor;
 
   // Create a Diffential Drive Object
-  public final DifferentialDrive driveOutputs = new DifferentialDrive(rightMotors, leftMotors);
+  public final DifferentialDrive driveOutputs = new DifferentialDrive(leftMotors, rightMotors);
 
   /** Creates a new DriveTrain. */
   public DriveTrain() {
 
-    rearRightMotor.follow(frontRightMotor);
+    frontRightMotor.follow(rearRightMotor);
     rearLeftMotor.follow(frontLeftMotor);
 
     // Invert the left side motors as they will be backwards
     frontLeftMotor.setInverted(false);
+    rearLeftMotor.setInverted(false);
     frontRightMotor.setInverted(true);
+    rearRightMotor.setInverted(true);
 
   }
 
@@ -64,6 +66,12 @@ public class DriveTrain extends SubsystemBase {
       -zPercent * Constants.Drive.MAX_ROTATION
     );
   }
+  public void runright(){
+    rightMotors.set(.5);
+  }
 
+  public void stopRight(){
+    rightMotors.set(0);
+  }
 
 }
