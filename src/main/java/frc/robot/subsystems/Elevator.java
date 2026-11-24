@@ -1,35 +1,81 @@
 package frc.robot.subsystems;
 
 import com.revrobotics.spark.SparkClosedLoopController;
+
 import com.revrobotics.spark.SparkFlex;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.config.SparkFlexConfig;
+import com.revrobotics.ResetMode;
+
+import static edu.wpi.first.units.Units.Meters;
+import static edu.wpi.first.units.Units.Micro;
+import edu.wpi.first.units.measure.Angle;
+import edu.wpi.first.wpilibj2.command.SubsystemBase;
+
+import com.revrobotics.PersistMode;
+import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
 
 import frc.robot.util.constants.ManipulatorConstants.ElevatorConstants;
-// import frc.robot.util.constants.ManipulatorConstants.ElevatorConstants.ElevatorkP;
 
-
-public class Elevator {
+public class Elevator extends SubsystemBase {
     
-    private final SparkFlex m_LeftMotor = new SparkFlex(
-        ElevatorConstants.LeftMotor.CAN_ID, 
-        MotorType.kBrushless
-    );
+    private final SparkFlex m_StarboardMotor;
+    private final SparkFlex m_PortMotor;
 
-    private final SparkFlex m_RightMotor = new SparkFlex(
-        ElevatorConstants.RightMotor.CAN_ID,
-        MotorType.kBrushless
-    );
-
-    // private final double test = ElevatorkP.CAN_ID;
-
-    // SparkFlexConfig LeftConfig = new SparkFlexConfig();
-    // LeftConfig
-    //     .closedLoop
-    //         .pid(ElevatorConstants.kP)
     private final SparkClosedLoopController elevatorController;
 
     public Elevator(){
-        elevatorController = m_Motor.getClosedLoopController();
+        m_StarboardMotor = new SparkFlex(
+            ElevatorConstants.StarboardMotor.CAN_ID, 
+            MotorType.kBrushless
+        );
+
+        m_PortMotor = new SparkFlex(
+            ElevatorConstants.PortMotor.CAN_ID,
+            MotorType.kBrushless
+        );
+
+        elevatorController = m_StarboardMotor.getClosedLoopController();
+
+        SparkFlexConfig portConfig = new SparkFlexConfig();
+        portConfig
+            .closedLoop
+                .pid(ElevatorConstants.kP, ElevatorConstants.kI, ElevatorConstants.kD)
+            .feedForward
+                .svag(ElevatorConstants.kS, ElevatorConstants.kV, ElevatorConstants.kA, ElevatorConstants.kG);
+
+        portConfig
+            .smartCurrentLimit(80)
+            .idleMode(IdleMode.kBrake);
+        
+        SparkFlexConfig starboardConfig = new SparkFlexConfig();
+        starboardConfig
+            .smartCurrentLimit(80)
+            .idleMode(IdleMode.kBrake)
+            .follow(m_PortMotor, ElevatorConstants.StarboardMotor.INVERTED);
+
+        m_PortMotor.configure(
+            portConfig,
+            ResetMode.kResetSafeParameters, 
+            PersistMode.kPersistParameters
+        );
+
+        m_StarboardMotor.configure(
+            starboardConfig, 
+            ResetMode.kResetSafeParameters, 
+            PersistMode.kPersistParameters
+        );
+
+    }   
+
+    public void periodic() {
+       
+        Angle setPosition = 
+            Rotations.of(
+                targetHeight.in(Meters) // DECLARE TARGET HEIGHT!
+                *ElevatorConstants.MOTOR_ROTATIONS_PER_METER
+                    
+            );
+
     }
 }
