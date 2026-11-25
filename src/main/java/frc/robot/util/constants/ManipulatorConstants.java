@@ -11,7 +11,7 @@ public class ManipulatorConstants {
     public static final class ElevatorConstants { 
 
         public static final class StarboardMotor {
-            public static final int CAN_ID = 0;
+            public static final int CAN_ID = 0000;
             public static final boolean INVERTED = false;
         }
 
@@ -35,7 +35,7 @@ public class ManipulatorConstants {
 
         public static final double MOTOR_ROTATIONS_PER_METER = (
             GEARBOX_REDUCTION / (CASCADE_FACTOR * Math.PI * PITCH_DIAMETER.in(Meters)) 
-        ); // MATH IS  QUESTIONABLE
+        ); // MATH IS  QUESTIONABLE POSSIbly
 
     }
 }

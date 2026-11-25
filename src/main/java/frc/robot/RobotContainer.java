@@ -8,6 +8,7 @@ import frc.robot.Constants.*;
 import frc.robot.commands.DriveCommand;
 import frc.robot.commands.AutonomousDrive;
 import frc.robot.subsystems.DriveTrain;
+import frc.robot.subsystems.Elevator;
 
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.InstantCommand;
@@ -15,6 +16,9 @@ import edu.wpi.first.wpilibj2.command.SequentialCommandGroup;
 import edu.wpi.first.wpilibj2.command.WaitCommand;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
+
+import static edu.wpi.first.units.Units.Meters;
+import edu.wpi.first.units.measure.Distance;
 
 /**
  * This class is where the bulk of the robot should be declared. Since
@@ -31,6 +35,8 @@ public class RobotContainer {
   public static final CommandXboxController operatorXboxController = new CommandXboxController(XboxControllers.operatorPort);
 
   public static final DriveTrain driveTrain = new DriveTrain();
+  public static final Elevator elevator = new Elevator();
+
   /**
    * The container for the robot. Contains subsystems, OI devices, and commands.
    */
@@ -57,7 +63,23 @@ public class RobotContainer {
   private void configureBindings() {
     // Set the default command for the drive train to a new instance of DriveCommand
     driveTrain.setDefaultCommand(new DriveCommand(driveTrain, driverXboxController));
-  
+    
+
+
+    //elevator controls
+    operatorXboxController.rightBumper() // high 
+      .onTrue(
+        new InstantCommand(() -> {
+          elevator.setTargetHeight(Meters.of(0.67));
+        })
+      );
+      
+    operatorXboxController.leftBumper() // loow
+      .onTrue(
+        new InstantCommand(() -> {
+          elevator.setTargetHeight(Meters.of(0.067));
+        })
+      );
   }
   /**
    * Use this to pass the autonomous command to the main {@link Robot} class.
