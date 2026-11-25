@@ -6,6 +6,7 @@ package frc.robot;
 
 import frc.robot.Constants.*;
 import frc.robot.commands.DriveCommand;
+import frc.robot.commands.RunIntakeCommand;
 import frc.robot.commands.AutonomousDrive;
 import frc.robot.subsystems.DriveTrain;
 import frc.robot.subsystems.Elevator;
@@ -35,6 +36,7 @@ public class RobotContainer {
   public static final CommandXboxController operatorXboxController = new CommandXboxController(XboxControllers.operatorPort);
 
   public static final DriveTrain driveTrain = new DriveTrain();
+
   public static final Elevator elevator = new Elevator();
 
   /**
@@ -67,19 +69,33 @@ public class RobotContainer {
 
 
     //elevator controls
-    operatorXboxController.rightBumper() // high 
+    operatorXboxController.x() // high 
       .onTrue(
         new InstantCommand(() -> {
           elevator.setTargetHeight(Meters.of(0.67));
         })
       );
       
-    operatorXboxController.leftBumper() // loow
+    operatorXboxController.y() // loow
       .onTrue(
         new InstantCommand(() -> {
           elevator.setTargetHeight(Meters.of(0.067));
         })
       );
+
+    operatorXboxController.b() // intkae
+      .onTrue(
+        new InstantCommand(() -> {
+          elevator.setTargetHeight(Meters.of(0.0067));
+        })
+      );
+
+
+    //intake controls
+    operatorXboxController.rightTrigger() // do intaking 
+    .onTrue(
+      new RunIntakeCommand()
+    );
   }
   /**
    * Use this to pass the autonomous command to the main {@link Robot} class.
