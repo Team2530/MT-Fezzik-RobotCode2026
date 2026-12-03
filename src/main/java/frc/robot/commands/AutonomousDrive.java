@@ -10,14 +10,16 @@ public class AutonomousDrive extends Command{
   private final double Speed;
   private final double turnSpeed;
   private final double Time;
+  private final double elevatorHeight;
 
   private final Timer timer = new Timer();
 
-  public AutonomousDrive(DriveTrain driveTrain, double Speed, double turnSpeed, double Time)  {
+  public AutonomousDrive(DriveTrain driveTrain, double Speed, double turnSpeed, double Time, double elevatorHeight)  {
     this.drivetrain = driveTrain;
     this.Speed = Speed;
     this.turnSpeed = turnSpeed;
     this.Time = Time;
+    this.elevatorHeight = elevatorHeight;
 
     addRequirements(this.drivetrain);
   }
@@ -29,19 +31,19 @@ public class AutonomousDrive extends Command{
     timer.reset();
     timer.start();
 
-    drivetrain.drive(Speed, turnSpeed);
+    drivetrain.drive(Speed, turnSpeed, elevatorHeight);
   }
 
   // Called every time the scheduler runs while the command is scheduled.
   @Override
   public void execute() {
-    drivetrain.drive(Speed, turnSpeed);
+    drivetrain.drive(Speed, turnSpeed, elevatorHeight);
   }
 
   // Called once the command ends or is interrupted.
   @Override
   public void end(boolean interrupted) {
-    drivetrain.drive(0, 0);
+    drivetrain.drive(0, 0, 0);
   }
 
 

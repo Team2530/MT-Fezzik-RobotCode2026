@@ -44,6 +44,12 @@ public class RobotContainer {
    * The container for the robot. Contains subsystems, OI devices, and commands.
    */
   public RobotContainer() {
+
+
+
+
+
+
     // Configure the trigger bindings
     configureBindings();
   }
@@ -111,8 +117,16 @@ public class RobotContainer {
   public Command getAutonomousCommand() {
     // Example Leave Auto Command: Drive forward for 1 second, then turn right for 0.5 seconds
     return new SequentialCommandGroup(
-      new AutonomousDrive(driveTrain, 0.5, 0.0, 1.0),
-      new AutonomousDrive(driveTrain, 0.0, 0.5, 0.5)
+      new AutonomousDrive(driveTrain, 0.5, -.04, 1.50, 0),
+      new AutonomousDrive(driveTrain, 0.0, 0.2, 0.5, 0),
+      new RunIntakeCommand(),
+      new AutonomousDrive(driveTrain, 0.5, -0.9, 01, 1),
+      new AutonomousDrive(driveTrain, 0.0, 0.56, 0.5, 0.5),
+      new AutonomousDrive(driveTrain, 0.5, 0.0, 3.0, 0),
+      new AutonomousDrive(driveTrain, 0.0, -1, 0.5, 0.2),
+      new RunOuttakeCommand(),
+      new AutonomousDrive(driveTrain, 0.5, -0.2, 3.0, 0),
+      new AutonomousDrive(driveTrain, 0.0, 0.9, 0.5, 01)
     );
   }
 }

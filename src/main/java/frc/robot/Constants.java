@@ -61,7 +61,7 @@ public final class Constants {
   public class ManipulatorConstants {
 
     public static final class VortexConstants {
-        public static final int CAN_ID = 0;
+        public static final int CAN_ID = 51;
 
     }
 
@@ -69,12 +69,12 @@ public final class Constants {
     public static final class ElevatorConstants { 
 
         public static final class StarboardMotor {
-            public static final int CAN_ID = 0000;
+            public static final int CAN_ID = 23;
             public static final boolean INVERTED = false;
         }
 
         public static final class PortMotor {
-            public static final int CAN_ID = 21;
+            public static final int CAN_ID = 22;
             public static final boolean INVERTED = true; //switch to true? 
         }
 

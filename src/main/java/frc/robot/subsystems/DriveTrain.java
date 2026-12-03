@@ -11,9 +11,17 @@ import com.ctre.phoenix.motorcontrol.can.WPI_VictorSPX;
 import com.ctre.phoenix6.signals.InvertedValue;
 import edu.wpi.first.wpilibj.drive.DifferentialDrive;
 import edu.wpi.first.wpilibj.motorcontrol.MotorController;
+import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import edu.wpi.first.wpilibj2.command.WaitCommand;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
+
+
+import static edu.wpi.first.units.Units.Meters;
+import frc.robot.subsystems.Elevator;
+
+
+
 
 public class DriveTrain extends SubsystemBase {
   
@@ -29,6 +37,9 @@ public class DriveTrain extends SubsystemBase {
 
   // Create a Diffential Drive Object
   public final DifferentialDrive driveOutputs = new DifferentialDrive(rightMotors, leftMotors);
+
+
+  public static final Elevator elevator = new Elevator();
 
   /** Creates a new DriveTrain. */
   public DriveTrain() {
@@ -58,11 +69,15 @@ public class DriveTrain extends SubsystemBase {
   /**
    * Drive using aracdeDrive at the given x and z percentages.
    */
-  public void drive(double xPercent, double zPercent) {
+  public void drive(double xPercent, double zPercent, double elevatorHeight) {
     driveOutputs.arcadeDrive(
       -xPercent * Constants.Drive.MAX_SPEED,
       -zPercent * Constants.Drive.MAX_ROTATION
     );
+
+
+    elevator.setTargetHeight(Meters.of(0.67));
+
   }
 
 

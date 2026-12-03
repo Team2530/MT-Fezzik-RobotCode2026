@@ -35,24 +35,21 @@ public class Intake extends SubsystemBase {
 
     public Intake() {
         m_Vortex = new SparkMax(
-        VortexConstants.CAN_ID,
-        MotorType.kBrushless
-    );
+            VortexConstants.CAN_ID,
+            MotorType.kBrushless
+        );
 
-    vortexController = m_Vortex.getClosedLoopController();
+        vortexController = m_Vortex.getClosedLoopController();
 
-    SparkMaxConfig config = new SparkMaxConfig();
+        SparkMaxConfig config = new SparkMaxConfig();
 
-    config.smartCurrentLimit(80);
+        config.smartCurrentLimit(80);
 
-    m_Vortex.configure(
-        config,
-        ResetMode.kResetSafeParameters,
-        PersistMode.kPersistParameters
-    );
-
-    
-
+        m_Vortex.configure(
+            config,
+            ResetMode.kResetSafeParameters,
+            PersistMode.kPersistParameters
+        );
 
     }
 

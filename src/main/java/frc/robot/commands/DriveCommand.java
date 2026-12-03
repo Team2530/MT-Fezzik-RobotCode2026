@@ -35,13 +35,13 @@ public class DriveCommand extends Command{
         driverXboxController.getRightX(), 
         XboxControllers.DEADZONE);
 
-    drivetrain.drive(xPercent, zPercent); // Drive at Deadbanded Percentages
+    drivetrain.drive(xPercent, zPercent, 0); // Drive at Deadbanded Percentages
   }
 
   // Called once the command ends or is interrupted.
   @Override
   public void end(boolean interrupted) {
-    drivetrain.drive(0, 0);
+    drivetrain.drive(0, 0, 0);
   }
 
 
