@@ -7,6 +7,7 @@ package frc.robot;
 import frc.robot.Constants.*;
 import frc.robot.commands.DriveCommand;
 import frc.robot.commands.RunIntakeCommand;
+import frc.robot.commands.RunOuttakeCommand;
 import frc.robot.commands.AutonomousDrive;
 import frc.robot.subsystems.DriveTrain;
 import frc.robot.subsystems.Elevator;
@@ -96,6 +97,11 @@ public class RobotContainer {
     .onTrue(
       new RunIntakeCommand()
     );
+
+    operatorXboxController.rightTrigger()
+      .whileTrue(
+        new RunOuttakeCommand()
+      );
   }
   /**
    * Use this to pass the autonomous command to the main {@link Robot} class.

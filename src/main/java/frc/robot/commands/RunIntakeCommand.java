@@ -27,7 +27,7 @@ public class RunIntakeCommand extends Command{
   // Called once the command ends or is interrupted.
   @Override
   public void end(boolean interrupted) {
-    
+    intake.setSpeed(0.0);
   }
 
 
