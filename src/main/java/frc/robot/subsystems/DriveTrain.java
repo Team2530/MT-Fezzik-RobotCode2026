@@ -20,9 +20,6 @@ import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import static edu.wpi.first.units.Units.Meters;
 import frc.robot.subsystems.Elevator;
 
-
-
-
 public class DriveTrain extends SubsystemBase {
   
   // Motor Declarations
@@ -39,10 +36,11 @@ public class DriveTrain extends SubsystemBase {
   public final DifferentialDrive driveOutputs = new DifferentialDrive(rightMotors, leftMotors);
 
 
-  public static final Elevator elevator = new Elevator();
+  private final Elevator elevator;
 
   /** Creates a new DriveTrain. */
-  public DriveTrain() {
+  public DriveTrain(Elevator elevator) {
+    this.elevator = elevator;
 
     rearRightMotor.follow(frontRightMotor);
     rearLeftMotor.follow(frontLeftMotor);
@@ -50,7 +48,6 @@ public class DriveTrain extends SubsystemBase {
     // Invert the left side motors as they will be backwards
     frontLeftMotor.setInverted(false);
     frontRightMotor.setInverted(true);
-
   }
 
   @Override

@@ -11,7 +11,7 @@ import frc.robot.commands.RunOuttakeCommand;
 import frc.robot.commands.AutonomousDrive;
 import frc.robot.subsystems.DriveTrain;
 import frc.robot.subsystems.Elevator;
-
+import frc.robot.subsystems.Intake;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.SequentialCommandGroup;
@@ -36,19 +36,16 @@ public class RobotContainer {
   public static final CommandXboxController driverXboxController = new CommandXboxController(XboxControllers.driverPort);
   public static final CommandXboxController operatorXboxController = new CommandXboxController(XboxControllers.operatorPort);
 
-  public static final DriveTrain driveTrain = new DriveTrain();
-
   public static final Elevator elevator = new Elevator();
+
+  public static final DriveTrain driveTrain = new DriveTrain(elevator);
+
+  public static final Intake intake = new Intake();
 
   /**
    * The container for the robot. Contains subsystems, OI devices, and commands.
    */
   public RobotContainer() {
-
-
-
-
-
 
     // Configure the trigger bindings
     configureBindings();
@@ -101,12 +98,12 @@ public class RobotContainer {
     //intake controls
     operatorXboxController.rightTrigger() // do intaking 
     .onTrue(
-      new RunIntakeCommand()
+      new RunIntakeCommand(intake)
     );
 
     operatorXboxController.leftTrigger() // unintake (outtake)
       .whileTrue(
-        new RunOuttakeCommand()
+        new RunOuttakeCommand(intake)
       );
   }
   /**
@@ -119,12 +116,12 @@ public class RobotContainer {
     return new SequentialCommandGroup(
       new AutonomousDrive(driveTrain, 0.5, -.04, 1.50, 0),
       new AutonomousDrive(driveTrain, 0.0, 0.2, 0.5, 0),
-      new RunIntakeCommand(),
+      new RunIntakeCommand(intake),
       new AutonomousDrive(driveTrain, 0.5, -0.9, 01, 1),
       new AutonomousDrive(driveTrain, 0.0, 0.56, 0.5, 0.5),
       new AutonomousDrive(driveTrain, 0.5, 0.0, 3.0, 0),
       new AutonomousDrive(driveTrain, 0.0, -1, 0.5, 0.2),
-      new RunOuttakeCommand(),
+      new RunOuttakeCommand(intake),
       new AutonomousDrive(driveTrain, 0.5, -0.2, 3.0, 0),
       new AutonomousDrive(driveTrain, 0.0, 0.9, 0.5, 01)
     );

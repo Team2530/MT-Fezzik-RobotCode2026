@@ -8,9 +8,13 @@ import frc.robot.subsystems.Intake;
 import frc.robot.Constants.XboxControllers;
 
 public class RunIntakeCommand extends Command{
+  private final Intake intake;
 
-  public static final Intake intake = new Intake();
+  public RunIntakeCommand(Intake intake) {
+    this.intake = intake;
 
+    addRequirements(intake);
+  }
 
   // Called when the command is initially scheduled.
   @Override
