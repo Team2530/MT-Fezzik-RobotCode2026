@@ -98,7 +98,7 @@ public class RobotContainer {
       new RunIntakeCommand()
     );
 
-    operatorXboxController.rightTrigger()
+    operatorXboxController.leftTrigger() // unintake (outtake)
       .whileTrue(
         new RunOuttakeCommand()
       );
