@@ -71,6 +71,10 @@ public class Elevator extends SubsystemBase {
 
     }   
 
+    public boolean isAtTargetHeight() {
+        return elevatorController.isAtSetpoint();
+    }
+
     @Override
     public void periodic() {
        
@@ -78,7 +82,7 @@ public class Elevator extends SubsystemBase {
             Rotations.of(
                 targetHeight.in(Meters) // DECLARE TARGET HEIGHT!
                 *ElevatorConstants.MOTOR_ROTATIONS_PER_METER
-                    
+
             );
         
         elevatorController.setSetpoint(
@@ -103,5 +107,6 @@ public class Elevator extends SubsystemBase {
 
     public void setTargetHeight(Distance height) {
         targetHeight = height;
+        
     }
 }

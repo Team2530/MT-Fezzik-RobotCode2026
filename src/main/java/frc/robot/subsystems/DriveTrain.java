@@ -66,14 +66,14 @@ public class DriveTrain extends SubsystemBase {
   /**
    * Drive using aracdeDrive at the given x and z percentages.
    */
-  public void drive(double xPercent, double zPercent, double elevatorHeight) {
+  public void drive(double xPercent, double zPercent) {
     driveOutputs.arcadeDrive(
       -xPercent * Constants.Drive.MAX_SPEED,
       -zPercent * Constants.Drive.MAX_ROTATION
     );
 
 
-    elevator.setTargetHeight(Meters.of(0.67));
+   // elevator.setTargetHeight(Meters.of(0.67));
 
   }
 

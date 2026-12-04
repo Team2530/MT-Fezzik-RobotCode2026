@@ -6,8 +6,8 @@ package frc.robot;
 
 import frc.robot.Constants.*;
 import frc.robot.commands.DriveCommand;
-import frc.robot.commands.RunIntakeCommand;
-import frc.robot.commands.RunOuttakeCommand;
+import frc.robot.commands.SetIntakeSpeedCommand;
+import frc.robot.commands.ElevatorCommand;
 import frc.robot.commands.AutonomousDrive;
 import frc.robot.subsystems.DriveTrain;
 import frc.robot.subsystems.Elevator;
@@ -15,6 +15,7 @@ import frc.robot.subsystems.Intake;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.SequentialCommandGroup;
+import edu.wpi.first.wpilibj2.command.ParallelCommandGroup;
 import edu.wpi.first.wpilibj2.command.WaitCommand;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
@@ -77,6 +78,7 @@ public class RobotContainer {
       .onTrue(
         new InstantCommand(() -> {
           elevator.setTargetHeight(Meters.of(0.67));
+          
         })
       );
       
@@ -98,12 +100,12 @@ public class RobotContainer {
     //intake controls
     operatorXboxController.rightTrigger() // do intaking 
     .onTrue(
-      new RunIntakeCommand(intake)
+      new SetIntakeSpeedCommand(intake, 0.67)
     );
 
     operatorXboxController.leftTrigger() // unintake (outtake)
       .whileTrue(
-        new RunOuttakeCommand(intake)
+        new SetIntakeSpeedCommand(intake, -0.67)
       );
   }
   /**
@@ -114,16 +116,14 @@ public class RobotContainer {
   public Command getAutonomousCommand() {
     // Example Leave Auto Command: Drive forward for 1 second, then turn right for 0.5 seconds
     return new SequentialCommandGroup(
-      new AutonomousDrive(driveTrain, 0.5, -.04, 1.50, 0),
-      new AutonomousDrive(driveTrain, 0.0, 0.2, 0.5, 0),
-      new RunIntakeCommand(intake),
-      new AutonomousDrive(driveTrain, 0.5, -0.9, 01, 1),
-      new AutonomousDrive(driveTrain, 0.0, 0.56, 0.5, 0.5),
-      new AutonomousDrive(driveTrain, 0.5, 0.0, 3.0, 0),
-      new AutonomousDrive(driveTrain, 0.0, -1, 0.5, 0.2),
-      new RunOuttakeCommand(intake),
-      new AutonomousDrive(driveTrain, 0.5, -0.2, 3.0, 0),
-      new AutonomousDrive(driveTrain, 0.0, 0.9, 0.5, 01)
+      new AutonomousDrive(driveTrain, 0.5, -.04, 1.50),
+      new AutonomousDrive(driveTrain, 0.0, 0.2, 0.5),
+      new ElevatorCommand(elevator, Meters.of(0.67)),
+      new ParallelCommandGroup(
+        new SetIntakeSpeedCommand(intake, 0.67),
+        new AutonomousDrive(driveTrain, 0.5, 0.0, 3.0)
+      )
+
     );
   }
 }
