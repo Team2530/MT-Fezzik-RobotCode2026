@@ -66,12 +66,4 @@ public class DriveTrain extends SubsystemBase {
       -zPercent * Constants.Drive.MAX_ROTATION
     );
   }
-  public void runright(){
-    rightMotors.set(.5);
-  }
-
-  public void stopRight(){
-    rightMotors.set(0);
-  }
-
 }
