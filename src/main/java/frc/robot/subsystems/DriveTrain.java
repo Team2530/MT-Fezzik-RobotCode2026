@@ -79,12 +79,4 @@ public class DriveTrain extends SubsystemBase {
    // elevator.setTargetHeight(Meters.of(0.67));
 
   }
-  public void runright(){
-    rightMotors.set(.5);
-  }
-
-  public void stopRight(){
-    rightMotors.set(0);
-  }
-
 }
