@@ -7,7 +7,8 @@ package frc.robot;
 //import com.ctre.phoenix.motorcontrol.TalonFXControlMode;
 import edu.wpi.first.units.measure.Distance;
 import static edu.wpi.first.units.Units.Meters;
-import static edu.wpi.first.units.Units.Inches; 
+import static edu.wpi.first.units.Units.Inches;
+import static edu.wpi.first.units.Units.Meter; 
 
 
 
@@ -67,6 +68,8 @@ public final class Constants {
 
 
     public static final class ElevatorConstants { 
+        public static final Distance MAX_HEIGHT = Meters.of(0.775); // 0.0787702
+        public static final Distance MIN_HEIGHT = Meters.of(0);
 
         public static final class StarboardMotor {
             public static final int CAN_ID = 23;
