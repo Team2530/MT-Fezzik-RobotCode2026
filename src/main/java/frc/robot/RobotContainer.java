@@ -74,7 +74,7 @@ public class RobotContainer {
 
 
     //elevator controls
-    operatorXboxController.x() // high 
+    operatorXboxController.y() // high 
       .onTrue(
         new InstantCommand(() -> {
           elevator.setTargetHeight(Meters.of(0.67));
@@ -82,14 +82,14 @@ public class RobotContainer {
         })
       );
       
-    operatorXboxController.y() // loow
+    operatorXboxController.x() // loow
       .onTrue(
         new InstantCommand(() -> {
           elevator.setTargetHeight(Meters.of(0.067));
         })
       );
 
-    operatorXboxController.b() // intkae
+    operatorXboxController.a() // intkae
       .onTrue(
         new InstantCommand(() -> {
           elevator.setTargetHeight(Meters.of(0.0067));
@@ -116,13 +116,20 @@ public class RobotContainer {
   public Command getAutonomousCommand() {
     // Example Leave Auto Command: Drive forward for 1 second, then turn right for 0.5 seconds
     return new SequentialCommandGroup(
-      new AutonomousDrive(driveTrain, 0.5, -.04, 1.50),
-      new AutonomousDrive(driveTrain, 0.0, 0.2, 0.5),
-      new ElevatorCommand(elevator, Meters.of(0.67)),
-      new ParallelCommandGroup(
+      new ElevatorCommand(elevator, Meters.of(0.0067)), // Set elevator to intake position
+      new AutonomousDrive(driveTrain, 0.5, 0.0, 1.50), // Drive forward for 1.5 seconds
+      
+
+      new ParallelCommandGroup( // Run intake and drive forward in parallel
         new SetIntakeSpeedCommand(intake, 0.67),
-        new AutonomousDrive(driveTrain, 0.5, 0.0, 3.0)
-      )
+        new AutonomousDrive(driveTrain, 0.5, 0.0, 1.0)
+      ),
+      
+      new ElevatorCommand(elevator, Meters.of(0.67)), // Set elevator to high position 
+      new AutonomousDrive(driveTrain, 0.0, 0.5, 0.5), // Turn right for 0.5 seconds
+      new AutonomousDrive(driveTrain, 0.5, 0.0, 0.5), // Drive forward for 0.5 seconds
+      new AutonomousDrive(driveTrain, 0.0, 0.5, 0.5), // Turn right for 0.5 seconds
+      new SetIntakeSpeedCommand(intake, -0.5) // Outtake to release the game piece
 
     );
   }
