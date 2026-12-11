@@ -105,7 +105,7 @@ public class RobotContainer {
 
     operatorXboxController.leftTrigger() // unintake (outtake)
       .whileTrue(
-        new SetIntakeSpeedCommand(intake, -0.67)
+        new SetIntakeSpeedCommand(intake, -0.67) 
       );
   }
   /**
