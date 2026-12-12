@@ -5,6 +5,7 @@
 package frc.robot;
 
 import frc.robot.Constants.*;
+import frc.robot.Constants.ManipulatorConstants.ElevatorConstants;
 import frc.robot.commands.DriveCommand;
 import frc.robot.commands.SetIntakeSpeedCommand;
 import frc.robot.commands.ElevatorCommand;
@@ -77,7 +78,7 @@ public class RobotContainer {
     operatorXboxController.y() // high 
       .onTrue(
         new InstantCommand(() -> {
-          elevator.setTargetHeight(Meters.of(0.67));
+          elevator.setTargetHeight(ElevatorConstants.MAX_HEIGHT);
           
         })
       );
@@ -85,27 +86,27 @@ public class RobotContainer {
     operatorXboxController.x() // loow
       .onTrue(
         new InstantCommand(() -> {
-          elevator.setTargetHeight(Meters.of(0.067));
+          elevator.setTargetHeight(ElevatorConstants.MAX_HEIGHT.div(2));
         })
       );
 
     operatorXboxController.a() // intkae
       .onTrue(
         new InstantCommand(() -> {
-          elevator.setTargetHeight(Meters.of(0.0067));
+          elevator.setTargetHeight(Meters.of(0));
         })
       );
 
 
     //intake controls
     operatorXboxController.rightTrigger() // do intaking 
-    .onTrue(
-      new SetIntakeSpeedCommand(intake, 0.67)
+    .whileTrue(
+      new SetIntakeSpeedCommand(intake, .25)
     );
 
     operatorXboxController.leftTrigger() // unintake (outtake)
       .whileTrue(
-        new SetIntakeSpeedCommand(intake, -0.67) 
+        new SetIntakeSpeedCommand(intake, -.25)
       );
   }
   /**

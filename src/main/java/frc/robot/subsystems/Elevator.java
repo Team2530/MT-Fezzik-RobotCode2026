@@ -38,7 +38,7 @@ public class Elevator extends SubsystemBase {
             MotorType.kBrushless
         );
 
-        elevatorController = m_StarboardMotor.getClosedLoopController();
+        elevatorController = m_PortMotor.getClosedLoopController();
 
         SparkFlexConfig portConfig = new SparkFlexConfig();
         portConfig
@@ -49,7 +49,8 @@ public class Elevator extends SubsystemBase {
 
         portConfig
             .smartCurrentLimit(80)
-            .idleMode(IdleMode.kBrake);
+            .idleMode(IdleMode.kBrake)
+            .inverted(ElevatorConstants.PortMotor.INVERTED);
         
         SparkFlexConfig starboardConfig = new SparkFlexConfig();
         starboardConfig

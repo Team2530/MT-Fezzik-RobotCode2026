@@ -62,7 +62,7 @@ public final class Constants {
   public class ManipulatorConstants {
 
     public static final class VortexConstants {
-        public static final int CAN_ID = 51;
+        public static final int CAN_ID = 24;
 
     }
 
@@ -73,7 +73,7 @@ public final class Constants {
 
         public static final class StarboardMotor {
             public static final int CAN_ID = 23;
-            public static final boolean INVERTED = false;
+            public static final boolean INVERTED = true;
         }
 
         public static final class PortMotor {
