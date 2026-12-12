@@ -43,8 +43,7 @@ public class Intake extends SubsystemBase {
 
         SparkMaxConfig config = new SparkMaxConfig();
 
-        config.smartCurrentLimit(80);
-
+        config.smartCurrentLimit(40);  
         m_Vortex.configure(
             config,
             ResetMode.kResetSafeParameters,

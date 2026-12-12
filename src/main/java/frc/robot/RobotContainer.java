@@ -82,6 +82,13 @@ public class RobotContainer {
           
         })
       );
+
+    operatorXboxController.b() // middle
+        .onTrue(
+          new InstantCommand(() -> {
+            elevator.setTargetHeight(ElevatorConstants.MED_HEIGHT);
+          })
+        );
       
     operatorXboxController.x() // loow
       .onTrue(
@@ -101,12 +108,12 @@ public class RobotContainer {
     //intake controls
     operatorXboxController.rightTrigger() // do intaking 
     .whileTrue(
-      new SetIntakeSpeedCommand(intake, .25)
+      new SetIntakeSpeedCommand(intake, .35)
     );
 
     operatorXboxController.leftTrigger() // unintake (outtake)
       .whileTrue(
-        new SetIntakeSpeedCommand(intake, -.25)
+        new SetIntakeSpeedCommand(intake, -.35)
       );
   }
   /**
@@ -117,20 +124,7 @@ public class RobotContainer {
   public Command getAutonomousCommand() {
     // Example Leave Auto Command: Drive forward for 1 second, then turn right for 0.5 seconds
     return new SequentialCommandGroup(
-      new ElevatorCommand(elevator, Meters.of(0.0067)), // Set elevator to intake position
-      new AutonomousDrive(driveTrain, 0.5, 0.0, 1.50), // Drive forward for 1.5 seconds
-      
-
-      new ParallelCommandGroup( // Run intake and drive forward in parallel
-        new SetIntakeSpeedCommand(intake, 0.67),
-        new AutonomousDrive(driveTrain, 0.5, 0.0, 1.0)
-      ),
-      
-      new ElevatorCommand(elevator, Meters.of(0.67)), // Set elevator to high position 
-      new AutonomousDrive(driveTrain, 0.0, 0.5, 0.5), // Turn right for 0.5 seconds
-      new AutonomousDrive(driveTrain, 0.5, 0.0, 0.5), // Drive forward for 0.5 seconds
-      new AutonomousDrive(driveTrain, 0.0, 0.5, 0.5), // Turn right for 0.5 seconds
-      new SetIntakeSpeedCommand(intake, -0.5) // Outtake to release the game piece
+      new AutonomousDrive(driveTrain,()-> 0.5, ()->0.0, 2)
 
     );
   }

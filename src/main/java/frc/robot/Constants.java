@@ -63,12 +63,12 @@ public final class Constants {
 
     public static final class VortexConstants {
         public static final int CAN_ID = 24;
-
     }
 
 
     public static final class ElevatorConstants { 
         public static final Distance MAX_HEIGHT = Meters.of(0.775); // 0.0787702
+        public static final Distance MED_HEIGHT = Meters.of(0.445);
         public static final Distance MIN_HEIGHT = Meters.of(0);
 
         public static final class StarboardMotor {
@@ -86,18 +86,16 @@ public final class Constants {
         public static final double kD = 0;
 
         public static final double kS = 0.1;
-        public static final double kV = 0.106;
-        public static final double kA = 0.001;
+        public static final double kV = 0.04;
+        public static final double kA = 0.00006;
         public static final double kG = 0.15;
 
         public static final int CASCADE_FACTOR = 2; 
         public static final Distance PITCH_DIAMETER = Inches.of(1.202433586); 
         public static final int GEARBOX_REDUCTION = 9;
-
         public static final double MOTOR_ROTATIONS_PER_METER = (
             GEARBOX_REDUCTION / (CASCADE_FACTOR * Math.PI * PITCH_DIAMETER.in(Meters)) 
         ); // MATH IS  QUESTIONABLE POSSIbly
-
     }
 
 
